@@ -1,0 +1,31 @@
+---
+import Layout from "./Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div
+      class="absolute -left-1/4 top-0 h-[520px] w-[70%] rounded-full bg-amber-500/10 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 right-0 h-[420px] w-[55%] rounded-full bg-sky-500/5 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+  </div>
+
+  <SiteHeader />
+  <slot />
+  <SiteFooter />
+</Layout>

@@ -1,68 +1,12 @@
 ---
-import Layout from "../layouts/Layout.astro";
-
-const nav = [
-  { href: "#about", label: "About" },
-  { href: "#capabilities", label: "Capabilities" },
-  { href: "#industries", label: "Industries" },
-  { href: "#rail", label: "Rail" },
-  { href: "#history", label: "History" },
-  { href: "#values", label: "Values" },
-  { href: "#contact", label: "Contact" },
-];
+import PageLayout from "../layouts/PageLayout.astro";
+import { trustedClients } from "../data/site";
 ---
 
-<Layout
-  title="Enertec — Industrial manufacturing & rail equipment"
-  description="Full-service design and manufacturing: rail heritage, broader industrial and OEM programs."
+<PageLayout
+  title="Enertec — Turnkey design & manufacturing (rail heritage, industrial OEM)"
+  description="Québec-based engineering and manufacturing: custom hardware from prototype to production. Rail equipment heritage; full-service programs for industrial customers."
 >
-  <div class="pointer-events-none fixed inset-0 overflow-hidden">
-    <div
-      class="absolute -left-1/4 top-0 h-[520px] w-[70%] rounded-full bg-amber-500/10 blur-3xl"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="absolute bottom-0 right-0 h-[420px] w-[55%] rounded-full bg-sky-500/5 blur-3xl"
-      aria-hidden="true"
-    >
-    </div>
-  </div>
-
-  <header
-    class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md"
-  >
-    <div
-      class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
-    >
-      <a href="#top" class="group flex items-baseline gap-2">
-        <span class="text-lg font-semibold tracking-tight text-zinc-50">Enertec</span>
-        <span
-          class="hidden text-xs font-medium uppercase tracking-wider text-zinc-500 sm:inline"
-          >Manufacturing</span
-        >
-      </a>
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
-        {
-          nav.map((item) => (
-            <a
-              href={item.href}
-              class="rounded-lg px-2.5 py-1.5 text-sm text-zinc-400 transition hover:bg-zinc-800/80 hover:text-zinc-100"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-      <a
-        href="#contact"
-        class="rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
-      >
-        Get in touch
-      </a>
-    </div>
-  </header>
-
   <main id="top">
     <section
       class="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16"
@@ -70,7 +14,10 @@ const nav = [
       <p
         class="mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-700/80 bg-zinc-900/60 px-3 py-1 text-xs font-medium uppercase tracking-wider text-amber-400/90"
       >
-        Rough sketch — content &amp; structure in progress
+        First draft — copy &amp; visuals evolving
+      </p>
+      <p class="mb-3 text-sm font-medium tracking-wide text-zinc-500">
+        Excellence · Creativity · Innovation
       </p>
       <h1
         class="max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight text-zinc-50 sm:text-5xl"
@@ -78,10 +25,9 @@ const nav = [
         A turnkey partner for teams that need design, build, and field-proven hardware.
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-        Enertec began in rail — prototyping, engineering, and manufacturing equipment that
-        stays in service for decades. We are opening that same full-service model to a wider
-        range of industrial customers looking for one accountable supplier from concept through
-        production.
+        Enertec began in rail — designer and manufacturer of railcar parts that stay in service
+        for decades. We are opening that same full-service model to industrial customers who want
+        one accountable supplier from concept through production, not a fragmented supply chain.
       </p>
       <div class="mt-10 flex flex-wrap gap-3">
         <a
@@ -91,24 +37,20 @@ const nav = [
           Explore industries
         </a>
         <a
-          href="#rail"
+          href="/capabilities"
           class="inline-flex items-center justify-center rounded-full border border-zinc-600 bg-transparent px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-400 hover:bg-zinc-900/60"
         >
-          Rail equipment (heritage)
+          Capabilities
         </a>
       </div>
     </section>
 
     <section
-      id="about"
+      id="overview"
       class="scroll-mt-24 border-t border-zinc-800/80 bg-zinc-900/20 py-16 sm:py-20"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-          class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
-        >
-          Positioning
-        </h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-400/90">Overview</h2>
         <p
           class="mt-2 max-w-3xl font-display text-2xl font-medium leading-snug text-zinc-100 sm:text-3xl"
         >
@@ -138,53 +80,14 @@ const nav = [
             </p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="capabilities" class="scroll-mt-24 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-          class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
-        >
-          Capabilities
-        </h2>
-        <p class="mt-2 max-w-2xl text-zinc-400">
-          Language adapted from our current public site — we will refine this for a broader
-          industrial audience while keeping technical credibility.
-        </p>
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
-          <article
-            class="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900/80 to-zinc-950 p-8"
+        <p class="mt-10">
+          <a
+            href="/capabilities"
+            class="text-sm font-semibold text-amber-400 hover:text-amber-300"
           >
-            <p class="text-base leading-relaxed text-zinc-300">
-              We design and produce high-quality, custom-made products for demanding
-              applications — contributing to the technical progress of the industries we serve.
-            </p>
-            <p class="mt-4 text-base leading-relaxed text-zinc-300">
-              Over the years we have demonstrated the ability to prototype, design, and
-              manufacture long-lasting products. Our engineering team solves technical problems
-              efficiently and delivers solutions that are reliable and cost-effective.
-            </p>
-          </article>
-          <ul class="flex flex-col justify-center gap-4 text-sm text-zinc-400">
-            <li class="flex gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-              <span class="mt-0.5 text-amber-400" aria-hidden="true">✓</span>
-              <span>Concept development, CAD, and design for manufacturability</span>
-            </li>
-            <li class="flex gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-              <span class="mt-0.5 text-amber-400" aria-hidden="true">✓</span>
-              <span>Prototyping, validation, and endurance testing</span>
-            </li>
-            <li class="flex gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-              <span class="mt-0.5 text-amber-400" aria-hidden="true">✓</span>
-              <span>Production manufacturing, assembly, and finishing</span>
-            </li>
-            <li class="flex gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-              <span class="mt-0.5 text-amber-400" aria-hidden="true">✓</span>
-              <span>Program support for specialized equipment and components</span>
-            </li>
-          </ul>
-        </div>
+            Explore capabilities →
+          </a>
+        </p>
       </div>
     </section>
 
@@ -193,327 +96,131 @@ const nav = [
       class="scroll-mt-24 border-t border-zinc-800/80 bg-zinc-900/25 py-16 sm:py-20"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-          class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
-        >
-          Industries
-        </h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-400/90">Industries</h2>
         <p class="mt-2 max-w-2xl text-zinc-400">
           Rail remains a core story; we are explicitly welcoming parallel programs in general
           industrial manufacturing and OEM supply.
         </p>
         <div class="mt-10 grid gap-8 lg:grid-cols-2">
-          <div
-            class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/60 p-8"
-          >
-            <h3 class="font-display text-xl font-semibold text-zinc-50">
-              Rail &amp; rolling stock
-            </h3>
+          <div class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/60 p-8">
+            <h3 class="font-display text-xl font-semibold text-zinc-50">Rail &amp; rolling stock</h3>
             <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
               Our roots: custom railcar components with long service life and North American field
-              history. Heated thresholds, electrical busbars, door latches, and related equipment
-              — see the rail segment below for product-level detail.
+              history. Heated thresholds, electrical busbars, door latches, and related equipment.
             </p>
             <a
-              href="#rail"
+              href="/industries/rail"
               class="mt-6 inline-flex text-sm font-semibold text-amber-400 hover:text-amber-300"
             >
-              View rail products →
+              Rail &amp; products →
             </a>
           </div>
-          <div
-            class="flex flex-col rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-8"
-          >
-            <h3 class="font-display text-xl font-semibold text-zinc-50">
-              Industrial &amp; OEM
-            </h3>
+          <div class="flex flex-col rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-8">
+            <h3 class="font-display text-xl font-semibold text-zinc-50">Industrial &amp; OEM</h3>
             <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
               The same disciplines — design, prototyping, rugged hardware, and accountable
               manufacturing — apply when your market is heavy industry, infrastructure, energy,
-              or specialized machinery. Tell us about your application; we will map a path from
-              concept to repeatable supply.
+              or specialized machinery.
             </p>
             <a
-              href="#contact"
+              href="/industries/industrial"
               class="mt-6 inline-flex text-sm font-semibold text-amber-400 hover:text-amber-300"
             >
-              Start a conversation →
+              Industrial programs →
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="rail" class="scroll-mt-24 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-          class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
-        >
-          Rail segment — product lines
-        </h2>
-        <p class="mt-2 max-w-2xl text-zinc-400">
-          Summarized from enertecrailequipment.com. This block preserves SEO and customer
-          expectations while the rest of the site broadens the brand.
-        </p>
-
-        <div class="mt-10 grid gap-8 lg:grid-cols-3">
-          <article class="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6">
-            <h3 class="text-lg font-semibold text-zinc-100">Heated thresholds</h3>
-            <ul class="mt-4 list-inside list-disc space-y-2 text-sm text-zinc-400">
-              <li>Thousands of units in service across North America since 2000</li>
-              <li>Heating element designed for long life; self-regulating (125&nbsp;°F max)</li>
-              <li>Stainless, aluminum (fabricated, cast, or extruded), or cast iron</li>
-              <li>Designed and assembled in-house; IP67+ resistance to water ingress</li>
-              <li>Custom geometry, finish, and wattage per application</li>
-            </ul>
-          </article>
-          <article class="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6">
-            <h3 class="text-lg font-semibold text-zinc-100">Electrical busbars</h3>
-            <ul class="mt-4 list-inside list-disc space-y-2 text-sm text-zinc-400">
-              <li>Thousands in service since 2006 across North America</li>
-              <li>C110 copper with plating options (tin, nickel, silver, gold)</li>
-              <li>Shock-resisting coatings (nylon or polymer alloy)</li>
-            </ul>
-          </article>
-          <article class="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6">
-            <h3 class="text-lg font-semibold text-zinc-100">Door latches</h3>
-            <ul class="mt-4 list-inside list-disc space-y-2 text-sm text-zinc-400">
-              <li>Field-proven since 2000 — stainless steel, cast or fabricated</li>
-              <li>Robust custom latching mechanisms, CAD-led design</li>
-              <li>3D-printed validation and endurance testing on critical parts</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section
-      id="history"
-      class="scroll-mt-24 border-t border-zinc-800/80 bg-zinc-900/20 py-16 sm:py-20"
+      id="trusted"
+      class="scroll-mt-24 border-t border-zinc-800/80 bg-zinc-900/15 py-14 sm:py-16"
+      aria-labelledby="trusted-heading"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <h2
+          id="trusted-heading"
           class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
         >
-          History
+          Trusted by
         </h2>
-        <div
-          class="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300"
+        <p class="mt-2 max-w-2xl text-zinc-400">
+          OEM and transit operators who rely on us for engineered hardware and accountable delivery.
+        </p>
+        <ul
+          class="mt-10 grid grid-cols-2 items-center gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5"
         >
-          <p>
-            Jean Desrosiers founded Enertec Consultants Inc. in 1992, originally focused on
-            troubleshooting in the field and designing specialized railcar equipment. After
-            many successful contracts, he acquired R.E. in 2001. Drawing on the consultancy name,
-            R.E. became Enertec Rail Equipment. Today that rail equipment operation is a wholly
-            owned subsidiary of Enertec Consultants Inc.
-          </p>
-          <p class="text-zinc-400">
-            As we adopt the <strong class="text-zinc-200">Enertec</strong> identity for the
-            public-facing brand, this history stays the same — with a wider aperture for
-            industrial customers who need the same depth of engineering and manufacturing.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="values" class="scroll-mt-24 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-          class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
-        >
-          Values
-        </h2>
-        <p class="mt-2 text-zinc-400">From our current site — tightened for layout.</p>
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {
-            [
-              {
-                title: "Creativity",
-                body: "Innovative, custom-made equipment tailored to customer needs.",
-              },
-              {
-                title: "Excellence",
-                body: "Speed of production and efficiency in products and services.",
-              },
-              {
-                title: "Innovation",
-                body: "Projects engineered to exceed expectations.",
-              },
-              {
-                title: "Team spirit",
-                body: "Cooperation and shared knowledge across the team.",
-              },
-            ].map((v) => (
-              <div class="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6">
-                <h3 class="text-base font-semibold text-zinc-100">{v.title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-zinc-400">{v.body}</p>
-              </div>
+            trustedClients.map((client) => (
+              <li class="flex min-h-[3rem] items-center justify-center px-2">
+                <img
+                  src={client.src}
+                  alt={client.name}
+                  class="max-h-11 w-full max-w-[10rem] object-contain object-center opacity-90 transition hover:opacity-100"
+                  width="180"
+                  height="48"
+                />
+              </li>
             ))
           }
-        </div>
+        </ul>
+        <p class="mt-8 text-xs leading-relaxed text-zinc-600">
+          Logos are trademarks of their respective owners and are shown to identify public references
+          only. The MTA mark represents New York City Transit operations.
+        </p>
       </div>
     </section>
 
     <section
-      id="contact"
-      class="scroll-mt-24 border-t border-zinc-800/80 bg-zinc-900/30 py-16 sm:py-24"
+      id="quality"
+      class="scroll-mt-24 border-t border-zinc-800/80 bg-zinc-900/25 py-14 sm:py-16"
+      aria-labelledby="quality-heading"
     >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2
-          class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
-        >
-          Contact
-        </h2>
-        <p class="mt-2 max-w-2xl text-zinc-400">
-          Form wiring targets Netlify Forms; you can still reach us directly using the details
-          below.
-        </p>
-
-        <div class="mt-10 grid gap-12 lg:grid-cols-5">
-          <div class="lg:col-span-3">
-            <form
-              name="contact"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
-              class="space-y-5 rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6 sm:p-8"
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div class="max-w-xl">
+            <h2
+              id="quality-heading"
+              class="text-sm font-semibold uppercase tracking-wider text-amber-400/90"
             >
-              <input type="hidden" name="form-name" value="contact" />
-              <p class="hidden">
-                <label>
-                  Do not fill: <input name="bot-field" />
-                </label>
-              </p>
-              <div class="grid gap-5 sm:grid-cols-2">
-                <div class="sm:col-span-1">
-                  <label for="name" class="block text-sm font-medium text-zinc-300">Name</label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    autocomplete="name"
-                    required
-                    class="mt-1.5 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-amber-500/80 focus:outline-none focus:ring-1 focus:ring-amber-500/80"
-                  />
-                </div>
-                <div class="sm:col-span-1">
-                  <label for="email" class="block text-sm font-medium text-zinc-300">Email</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    required
-                    class="mt-1.5 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-amber-500/80 focus:outline-none focus:ring-1 focus:ring-amber-500/80"
-                  />
-                </div>
-              </div>
-              <div>
-                <label for="company" class="block text-sm font-medium text-zinc-300"
-                  >Company (optional)</label
-                >
-                <input
-                  id="company"
-                  name="company"
-                  type="text"
-                  autocomplete="organization"
-                  class="mt-1.5 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-amber-500/80 focus:outline-none focus:ring-1 focus:ring-amber-500/80"
-                />
-              </div>
-              <div>
-                <label for="message" class="block text-sm font-medium text-zinc-300">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  required
-                  class="mt-1.5 w-full resize-y rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-amber-500/80 focus:outline-none focus:ring-1 focus:ring-amber-500/80"
-                  placeholder="Tell us about your application, volumes, and timeline."
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="w-full rounded-full bg-amber-400 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300 sm:w-auto sm:px-10"
-              >
-                Send message
-              </button>
-            </form>
+              Quality management
+            </h2>
+            <p class="mt-2 font-display text-2xl font-medium leading-snug text-zinc-100 sm:text-3xl">
+              ISO 9001 certified
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-zinc-400">
+              Our quality management system is certified to{" "}
+              <strong class="font-medium text-zinc-300">ISO 9001</strong> — so your programs get
+              repeatable processes, controlled production, and clear accountability from design
+              through delivery.
+            </p>
           </div>
-
-          <aside class="lg:col-span-2">
-            <div class="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6">
-              <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-500">
-                Direct
-              </h3>
-              <dl class="mt-4 space-y-4 text-sm">
-                <div>
-                  <dt class="font-medium text-zinc-300">Address</dt>
-                  <dd class="mt-1 text-zinc-400">
-                    12 Émilien-Marcoux<br />
-                    Blainville, Québec, Canada<br />
-                    J7C 0B5
-                  </dd>
-                </div>
-                <div>
-                  <dt class="font-medium text-zinc-300">Phone</dt>
-                  <dd class="mt-1">
-                    <a href="tel:+14504209814" class="text-amber-400 hover:text-amber-300"
-                      >(450) 420-9814</a
-                    >
-                  </dd>
-                </div>
-                <div>
-                  <dt class="font-medium text-zinc-300">Toll-free</dt>
-                  <dd class="mt-1">
-                    <a href="tel:+18662865139" class="text-amber-400 hover:text-amber-300"
-                      >1 (866) 286-5139</a
-                    >
-                  </dd>
-                </div>
-                <div>
-                  <dt class="font-medium text-zinc-300">Fax</dt>
-                  <dd class="mt-1 text-zinc-400">(450) 435-9814</dd>
-                </div>
-                <div>
-                  <dt class="font-medium text-zinc-300">Email</dt>
-                  <dd class="mt-1">
-                    <a
-                      href="mailto:info@enertecrailequipment.com"
-                      class="text-amber-400 hover:text-amber-300"
-                      >info@enertecrailequipment.com</a
-                    >
-                  </dd>
-                </div>
-                <div>
-                  <dt class="font-medium text-zinc-300">Hours</dt>
-                  <dd class="mt-1 text-zinc-400">
-                    Mon–Thu: 6:30am – 3:00pm<br />
-                    Fri: 6:30am – 12:30pm<br />
-                    Sat–Sun: Closed
-                  </dd>
-                </div>
-              </dl>
+          <div
+            class="flex shrink-0 items-center justify-center rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 to-zinc-950/80 px-10 py-8 sm:px-12"
+            aria-hidden="true"
+          >
+            <div class="text-center">
+              <p class="font-display text-4xl font-semibold tracking-tight text-amber-400/95 sm:text-5xl">
+                ISO
+              </p>
+              <p class="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                9001
+              </p>
             </div>
-          </aside>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="border-t border-zinc-800/80 bg-zinc-900/20 py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+        <p class="text-zinc-400">
+          <a href="/about" class="font-semibold text-amber-400 hover:text-amber-300">About us</a>
+          <span class="text-zinc-600"> · </span>
+          <a href="/contact" class="font-semibold text-amber-400 hover:text-amber-300">Contact</a>
+        </p>
       </div>
     </section>
   </main>
-
-  <footer class="border-t border-zinc-800 py-10">
-    <div
-      class="mx-auto flex max-w-6xl flex-col gap-4 px-4 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-6"
-    >
-      <p>
-        © {new Date().getFullYear()} Enertec. Legacy rail-focused site:{" "}
-        <a
-          href="https://www.enertecrailequipment.com/"
-          class="text-zinc-400 underline-offset-2 hover:text-amber-400 hover:underline"
-        >
-          enertecrailequipment.com
-        </a>
-      </p>
-      <p class="text-zinc-600">Draft layout — not final copy or branding.</p>
-    </div>
-  </footer>
-</Layout>
+</PageLayout>

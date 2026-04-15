@@ -1,0 +1,83 @@
+---
+const pathname = Astro.url.pathname;
+
+const linkClass = (path: string, exact = false) => {
+  const active = exact ? pathname === path : pathname.startsWith(path);
+  return [
+    "rounded-lg px-2.5 py-1.5 text-sm transition",
+    active ? "bg-zinc-800/80 text-zinc-100" : "text-zinc-400 hover:bg-zinc-800/80 hover:text-zinc-100",
+  ].join(" ");
+};
+
+const subLink = (path: string) =>
+  [
+    "block rounded-lg px-3 py-2 text-sm",
+    pathname === path ? "bg-zinc-800/80 text-zinc-100" : "text-zinc-300 hover:bg-zinc-800/60",
+  ].join(" ");
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6"
+  >
+    <a href="/" class="group flex min-w-0 items-baseline gap-2">
+      <span class="text-lg font-semibold tracking-tight text-zinc-50">Enertec</span>
+      <span class="hidden text-xs font-medium uppercase tracking-wider text-zinc-500 sm:inline"
+        >Manufacturing</span
+      >
+    </a>
+
+    <nav class="hidden flex-wrap items-center gap-0.5 md:flex" aria-label="Primary">
+      <a href="/" class={linkClass("/", true)}>Home</a>
+      <a href="/capabilities" class={linkClass("/capabilities")}>Capabilities</a>
+      <details class="group relative">
+        <summary
+          class="flex cursor-pointer list-none items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-sm text-zinc-400 marker:content-none [&::-webkit-details-marker]:hidden hover:bg-zinc-800/80 hover:text-zinc-100"
+        >
+          Industries
+          <span class="text-xs text-zinc-500" aria-hidden="true">▾</span>
+        </summary>
+        <div
+          class="absolute left-0 top-full z-50 mt-1 min-w-[12rem] rounded-xl border border-zinc-800 bg-zinc-950/95 py-1 shadow-lg backdrop-blur-md"
+        >
+          <a href="/industries/rail" class={subLink("/industries/rail")}> Rail </a>
+          <a href="/industries/industrial" class={subLink("/industries/industrial")}>
+            Industrial
+          </a>
+        </div>
+      </details>
+      <a href="/about" class={linkClass("/about")}>About</a>
+      <a href="/contact" class={linkClass("/contact")}>Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <details class="relative md:hidden">
+        <summary
+          class="cursor-pointer list-none rounded-lg border border-zinc-700 px-3 py-1.5 text-sm text-zinc-300 marker:content-none [&::-webkit-details-marker]:hidden"
+        >
+          Menu
+        </summary>
+        <div
+          class="absolute right-0 top-full z-50 mt-1 w-52 rounded-xl border border-zinc-800 bg-zinc-950/95 py-1 shadow-lg backdrop-blur-md"
+        >
+          <a href="/" class={subLink("/")}>Home</a>
+          <a href="/capabilities" class={subLink("/capabilities")}>Capabilities</a>
+          <a href="/industries/rail" class={subLink("/industries/rail")}>Industries — Rail</a>
+          <a href="/industries/industrial" class={subLink("/industries/industrial")}
+            >Industries — Industrial</a
+          >
+          <a href="/about" class={subLink("/about")}>About</a>
+          <a href="/contact" class={subLink("/contact")}>Contact</a>
+        </div>
+      </details>
+      <a
+        href="/contact"
+        class="rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
+      >
+        Get in touch
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,55 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { companyValues } from "../data/site";
+---
+
+<PageLayout
+  title="About us — Enertec"
+  description="History of Enertec Consultants and Enertec Rail Equipment; values that drive our team in Québec."
+>
+  <main class="pb-16">
+    <section class="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-amber-400/90">About</p>
+      <h1 class="max-w-3xl font-display text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+        Engineering depth, manufacturing discipline, and a rail heritage that keeps us honest in the field.
+      </h1>
+    </section>
+
+    <section class="border-t border-zinc-800/80 bg-zinc-900/20 py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-400/90">History</h2>
+        <div class="mt-8 max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300">
+          <p>
+            Jean Desrosiers founded Enertec Consultants Inc. in 1992, originally focused on
+            troubleshooting in the field and designing specialized railcar equipment. After
+            many successful contracts, he acquired R.E. in 2001. Drawing on the consultancy name,
+            R.E. became Enertec Rail Equipment. Today that rail equipment operation is a wholly
+            owned subsidiary of Enertec Consultants Inc.
+          </p>
+          <p class="text-zinc-400">
+            As we adopt the <strong class="text-zinc-200">Enertec</strong> identity for the
+            public-facing brand, this history stays the same — with a wider aperture for
+            industrial customers who need the same depth of engineering and manufacturing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-400/90">Values</h2>
+        <p class="mt-2 text-zinc-400">From our team — tightened for the page.</p>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            companyValues.map((v) => (
+              <div class="rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6">
+                <h3 class="text-base font-semibold text-zinc-100">{v.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-400">{v.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</PageLayout>
